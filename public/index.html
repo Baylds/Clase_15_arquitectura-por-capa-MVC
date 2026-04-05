@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestor de Notas</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      width: 350px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    label {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      outline: none;
+      border-radius: 10px;
+      margin-top: 5px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+
+    input::placeholder {
+      color: rgba(255,255,255,0.5);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #6c5ce7;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #4834d4;
+      transform: scale(1.05);
+    }
+
+    /* 🔥 MENSAJE */
+    .mensaje {
+      display: none;
+      margin-bottom: 15px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #00b894;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .footer {
+      margin-top: 15px;
+      font-size: 12px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>📘 Agregar Nota</h2>
+
+    <!-- 🔥 MENSAJE -->
+    <div id="mensaje" class="mensaje">
+      ✅ Nota guardada correctamente ✔
+    </div>
+
+    <form action="/notas/insertar" method="POST">
+      <div class="input-group">
+        <label>Nombre</label>
+        <input type="text" name="nombre" placeholder="Ej: Matemáticas" required>
+      </div>
+
+      <div class="input-group">
+        <label>Nota</label>
+        <input type="text" name="nota" placeholder="Ej: 5.0" required>
+      </div>
+
+      <button type="submit">Guardar Nota</button>
+    </form>
+
+    <div class="footer">
+      Sistema de Notas MVC 🚀
+    </div>
+  </div>
+
+  <!-- 🔥 SCRIPT -->
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get('success') === '1') {
+      const mensaje = document.getElementById('mensaje');
+      mensaje.style.display = 'block';
+
+      // 🔥 limpiar la URL
+      window.history.replaceState({}, document.title, "/");
+
+      // 🔥 ocultar después de 5 segundos
+      setTimeout(() => {
+        mensaje.style.display = 'none';
+      }, 5000);
+    }
+  </script>
+
+</body>
+</html>
